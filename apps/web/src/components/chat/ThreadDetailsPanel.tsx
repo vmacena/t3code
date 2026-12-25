@@ -26,6 +26,7 @@ import {
   ThreadDetailsUsage,
   type ThreadDetailsUsageInput,
 } from "./ThreadDetailsUsage";
+import { ThreadDetailsQuotas } from "./ThreadDetailsQuotas";
 import { ThreadDetailsTasks } from "./ThreadDetailsTasks";
 import type { TaskListPlan } from "../../session-logic";
 import { ThreadDetailsItemsMenuItems } from "./ThreadDetailsItemsMenu";
@@ -348,6 +349,12 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
               {...props.usage}
               environmentId={props.environmentId}
               cwd={props.gitCwd}
+            />
+          ) : null,
+          quotas: visible.quotas ? (
+            <ThreadDetailsQuotas
+              environmentId={props.environmentId}
+              sources={props.usage.sources}
             />
           ) : null,
           context:

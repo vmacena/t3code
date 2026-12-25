@@ -76,13 +76,13 @@ export interface ThreadDetailsUsageInput {
 
 export type UsageTone = "error" | "warning" | null;
 
-function limitTone(left: number, ahead: boolean): UsageTone {
+export function limitTone(left: number, ahead: boolean): UsageTone {
   if (left <= 10) return "error";
   if (left <= 20 || ahead) return "warning";
   return null;
 }
 
-function openUsageLimits() {
+export function openUsageLimits() {
   saveUsagePagePreferences({ ...readUsagePagePreferences(), metric: "limits" });
 }
 
@@ -470,7 +470,7 @@ function limitReading(
   return { window, pool, weeklyMembers, left, displayed, pace, timeLeft, next, ahead, tone };
 }
 
-function limitValueColor(tone: UsageTone) {
+export function limitValueColor(tone: UsageTone) {
   return tone === "error"
     ? "text-error-foreground"
     : tone === "warning"
